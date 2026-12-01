@@ -22,16 +22,7 @@ The build takes the original `libs/baritone-fabric-26.3.jar`, keeps all of its c
 
 ## Install
 
-The jar is already installed in:
-
-- `/home/melvinsgjr/.local/share/PrismLauncher/instances/26.3 + VR/minecraft/mods/baritone-fabric-26.3-mcp.jar`
-- `/home/melvinsgjr/.minecraft/mods/baritone-fabric-26.3-mcp.jar`
-
-The original jar was moved to:
-
-```text
-/home/melvinsgjr/baritone-mcp-backup/baritone-fabric-26.3.jar.20261201-134623
-```
+The jar is already tested on 26.3 with OpenCode (DeepSeek V4.1)
 
 To install manually, put `baritone-fabric-26.3-mcp.jar` in the instance's `mods` folder and remove any other Baritone jar.
 
