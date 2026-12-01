@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+}
+
+group = 'baritonemcp'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly files('libs/fabric-loader-0.20.1.jar')
+    compileOnly files('libs/gson-2.14.0.jar')
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+jar {
+    archiveFileName = 'baritone-fabric-26.3-mcp.jar'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(zipTree('libs/baritone-fabric-26.3.jar')) {
+        exclude 'META-INF/MANIFEST.MF'
+        exclude 'META-INF/*.SF'
+        exclude 'META-INF/*.RSA'
+        exclude 'META-INF/*.DSA'
+        exclude 'fabric.mod.json'
+    }
+    manifest {
+        attributes(
+            'Implementation-Title': 'Baritone MCP',
+            'Implementation-Version': project.version,
+            'Fabric-Mapping-Namespace': 'official'
+        )
+    }
+}
